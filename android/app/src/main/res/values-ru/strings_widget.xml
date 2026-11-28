@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The widget picker is drawn by the launcher in the *system* language, so these
+  are translated here. The text on the widget itself comes from the app, in the
+  language the app is showing.
+-->
+<resources>
+    <string name="widget_label">Вода за сегодня</string>
+    <string name="widget_description">Сегодняшний итог и кнопка добавления в одно касание прямо на главном экране.</string>
+</resources>

@@ -417,5 +417,12 @@
   "Too many attempts. Wait a minute and try again.": "Слишком много попыток. Подожди минуту и попробуй снова.",
   "Could not send the link. Check your connection and try again.": "Не удалось отправить ссылку. Проверь подключение и попробуй снова.",
   "I accept the Terms of Use and the Privacy Policy.": "Я принимаю Условия использования и Политику конфиденциальности.",
-  "I consent to my weight, height, sex and date of birth being processed to calculate my daily water target. These are health-related data. I can withdraw this at any time by deleting my account.": "Даю согласие на обработку моих веса, роста, пола и даты рождения для расчёта дневной нормы воды. Это данные, относящиеся к здоровью. Я могу отозвать согласие в любой момент, удалив аккаунт."
+  "I consent to my weight, height, sex and date of birth being processed to calculate my daily water target. These are health-related data. I can withdraw this at any time by deleting my account.": "Даю согласие на обработку моих веса, роста, пола и даты рождения для расчёта дневной нормы воды. Это данные, относящиеся к здоровью. Я могу отозвать согласие в любой момент, удалив аккаунт.",
+  "of {n} ml": "из {n} мл",
+  "Open Water App to sign in": "Открой Water App, чтобы войти",
+  "Couldn't add. Open the app.": "Не удалось добавить. Открой приложение.",
+  "Home screen widget": "Виджет на главный экран",
+  "Today's total and a one-tap add button, right on your home screen.": "Сегодняшний итог и кнопка добавления в одно касание прямо на главном экране.",
+  "Already on your home screen": "Уже на главном экране",
+  "Long-press your home screen, choose Widgets, then Water App.": "Удерживай палец на главном экране, выбери «Виджеты», затем Water App."
 }

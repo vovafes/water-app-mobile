@@ -21,7 +21,7 @@ class PremiumProducts {
 ///
 /// Prices are *display* strings. They come from the store at runtime in a
 /// real implementation, because the store knows the user's storefront,
-/// currency and any regional tier — hardcoding "$29.99" ships the wrong
+/// currency and any regional tier — hardcoding "$19.99" ships the wrong
 /// number to everyone outside the US.
 class PremiumPlan {
   final String productId;
@@ -32,12 +32,12 @@ class PremiumPlan {
   /// monthly numbers, not annual ones.
   final String? perMonth;
 
-  /// e.g. "-50%". Null on plans that are not the deal.
+  /// e.g. "-58%". Null on plans that are not the deal.
   final String? savingBadge;
 
   /// Free trial length. Only the annual plan carries one: the introductory
   /// offer is granted once per Apple ID per subscription group, and
-  /// spending it on the monthly plan sells $4.99 instead of $29.99.
+  /// spending it on the monthly plan sells $3.99 instead of $19.99.
   final Duration? trial;
 
   const PremiumPlan({
@@ -91,20 +91,20 @@ class UnconfiguredPurchaseService implements PurchaseService {
     PremiumPlan(
       productId: PremiumProducts.annual,
       tier: PremiumTier.annual,
-      price: r'$29.99',
-      perMonth: r'$2.50',
-      savingBadge: '-50%',
-      trial: Duration(days: 3),
+      price: r'$19.99',
+      perMonth: r'$1.67',
+      savingBadge: '-58%',
+      trial: Duration(days: 7),
     ),
     PremiumPlan(
       productId: PremiumProducts.monthly,
       tier: PremiumTier.monthly,
-      price: r'$4.99',
+      price: r'$3.99',
     ),
     PremiumPlan(
       productId: PremiumProducts.lifetime,
       tier: PremiumTier.lifetime,
-      price: r'$59.99',
+      price: r'$39.99',
     ),
   ];
 

@@ -9,6 +9,7 @@ import '../../providers/reminder_provider.dart';
 import '../../providers/theme_provider.dart';
 import '../../services/api_service.dart';
 import '../../theme.dart';
+import '../../widgets/home_widget_tile.dart';
 import '../../widgets/legal_footer.dart';
 import '../reminders/reminders_screen.dart';
 import '../paywall/paywall_screen.dart';
@@ -446,6 +447,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             }
                           },
                         ),
+                        // Android only; draws nothing elsewhere.
+                        const HomeWidgetTile(),
                       ],
                     ),
                   ),

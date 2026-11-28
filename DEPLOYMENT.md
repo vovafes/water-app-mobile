@@ -353,6 +353,9 @@ the build, not a bug. Emulator smoke tests need a universal build or
    manifest to gain `com.android.vending.BILLING` — not yet confirmed by a
    built APK (no Android SDK on the machine this was written on); add it to
    the permissions table above after the first `aapt dump`.
+   Planned prices to create in the consoles (MONETIZATION.md §4): annual
+   $19.99 with a 7-day introductory offer, monthly $3.99, lifetime $39.99,
+   set per region by hand (DACH in euros), one subscription group.
    The free-trial line on the paywall is read from the store product, so it
    only appears once an introductory offer is configured. On iOS a returning
    user who already spent their trial still sees it (StoreKit 1 does not

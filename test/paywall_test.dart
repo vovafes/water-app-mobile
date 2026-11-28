@@ -28,20 +28,20 @@ class _FakePurchases implements PurchaseService {
     PremiumPlan(
       productId: PremiumProducts.annual,
       tier: PremiumTier.annual,
-      price: r'$29.99',
-      perMonth: r'$2.50',
-      savingBadge: '-50%',
-      trial: Duration(days: 3),
+      price: r'$19.99',
+      perMonth: r'$1.67',
+      savingBadge: '-58%',
+      trial: Duration(days: 7),
     ),
     PremiumPlan(
       productId: PremiumProducts.monthly,
       tier: PremiumTier.monthly,
-      price: r'$4.99',
+      price: r'$3.99',
     ),
     PremiumPlan(
       productId: PremiumProducts.lifetime,
       tier: PremiumTier.lifetime,
-      price: r'$59.99',
+      price: r'$39.99',
     ),
   ];
 
@@ -125,7 +125,7 @@ void main() {
     );
 
     expect(
-      find.text(r'Then $29.99/yr · Cancel anytime'),
+      find.text(r'Then $19.99/yr · Cancel anytime'),
       findsOneWidget,
       reason: 'both stores require the post-trial price on the paywall',
     );
@@ -162,8 +162,8 @@ void main() {
     // Last in this pass: a successful purchase pops the screen, so nothing
     // can be asserted about it afterwards.
 
-    expect(find.text('Try 3 days free'), findsOneWidget);
-    await tester.tap(find.text('Try 3 days free'));
+    expect(find.text('Try 7 days free'), findsOneWidget);
+    await tester.tap(find.text('Try 7 days free'));
     await tester.pumpAndSettle();
     expect(purchases.purchased, PremiumProducts.annual);
 
@@ -176,15 +176,15 @@ void main() {
     await tester.pumpAndSettle();
 
     // The introductory offer is granted once per Apple ID per subscription
-    // group; spending it on the monthly plan sells $4.99 instead of $29.99.
-    expect(find.text('Try 3 days free'), findsNothing);
-    expect(find.text(r'Subscribe for $4.99/mo'), findsOneWidget);
+    // group; spending it on the monthly plan sells $3.99 instead of $19.99.
+    expect(find.text('Try 7 days free'), findsNothing);
+    expect(find.text(r'Subscribe for $3.99/mo'), findsOneWidget);
 
     await tester.scrollUntilVisible(find.text('Lifetime'), 120);
     await tester.tap(find.text('Lifetime'));
     await tester.pumpAndSettle();
     // The one place the word "buy" belongs: it really is a one-off purchase.
-    expect(find.text(r'Buy for good — $59.99'), findsOneWidget);
+    expect(find.text(r'Buy for good — $39.99'), findsOneWidget);
 
     // ...which is also why it must not carry renewal terms. Lifetime renews
     // nothing, and saying it does on a paid screen is a false statement
@@ -200,14 +200,14 @@ void main() {
     await tester.scrollUntilVisible(find.text('Monthly'), 120);
     await tester.tap(find.text('Monthly'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(r'Subscribe for $4.99/mo'));
+    await tester.tap(find.text(r'Subscribe for $3.99/mo'));
     await tester.pumpAndSettle();
     expect(purchases.purchased, PremiumProducts.monthly);
 
     // ---- Cancelling is not an error ----------------------------------
 
     await show(_FakePurchases(result: PurchaseResult.cancelled));
-    await tester.tap(find.text('Try 3 days free'));
+    await tester.tap(find.text('Try 7 days free'));
     await tester.pumpAndSettle();
     expect(
       find.byType(SnackBar),
@@ -220,7 +220,7 @@ void main() {
     // ---- A real failure is reported ----------------------------------
 
     await show(_FakePurchases(result: PurchaseResult.failed));
-    await tester.tap(find.text('Try 3 days free'));
+    await tester.tap(find.text('Try 7 days free'));
     await tester.pumpAndSettle();
     expect(find.text('The purchase did not go through'), findsOneWidget);
 

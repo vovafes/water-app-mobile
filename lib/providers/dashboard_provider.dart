@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import '../services/api_service.dart';
+import '../services/home_widget_service.dart';
 import '../models/drink_log.dart';
 import '../models/drink.dart';
 
@@ -106,6 +107,31 @@ class DashboardProvider extends ChangeNotifier {
 
     _loading = false;
     notifyListeners();
+    if (_loaded) _pushToWidget();
+  }
+
+  /// Hands today's numbers to the home-screen widget (Android; a no-op
+  /// elsewhere). Fire and forget: the widget must never slow the dashboard.
+  void _pushToWidget() {
+    // Plain still water, by preference; any drink in the water category will
+    // do if that one is not in the list.
+    Drink? water;
+    for (final d in _drinks) {
+      if (d.slug == 'still-water' || d.slug == 'water') {
+        water = d;
+        break;
+      }
+      if (water == null && d.categorySlug == 'water') water = d;
+    }
+    HomeWidgetService.update(
+      consumedMl: _consumedMl,
+      targetMl: _targetMl,
+      // 0 hides the widget's button until a water drink is known.
+      drinkId: water?.id ?? 0,
+      volumeMl: _quickVolumes.contains(250)
+          ? 250
+          : _quickVolumes[_quickVolumes.length ~/ 2],
+    );
   }
 
   void _applyDashboard(Map<String, dynamic> d) {

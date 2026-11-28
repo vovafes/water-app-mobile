@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import '../services/api_service.dart';
+import '../services/home_widget_service.dart';
 import '../services/entitlement_store.dart';
 import '../models/entitlement.dart';
 import '../models/user.dart';
@@ -288,6 +289,7 @@ class AuthProvider extends ChangeNotifier {
     } else if (res['status'] == 401) {
       // Stale token — wipe it so the login screen appears.
       await ApiService.clearToken();
+      await HomeWidgetService.clear();
     }
   }
 
@@ -330,6 +332,9 @@ class AuthProvider extends ChangeNotifier {
     }
     await ApiService.clearToken();
     await EntitlementStore.clear();
+    // A widget left on the home screen must not keep showing, or logging for,
+    // someone who has signed out.
+    await HomeWidgetService.clear();
     _user = null;
     _entitlement = Entitlement.free;
     notifyListeners();
@@ -356,6 +361,7 @@ class AuthProvider extends ChangeNotifier {
     if (res['success'] == true) {
       await ApiService.clearToken();
       await EntitlementStore.clear();
+      await HomeWidgetService.clear();
       _user = null;
       _entitlement = Entitlement.free;
       notifyListeners();

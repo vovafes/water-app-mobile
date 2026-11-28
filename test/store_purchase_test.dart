@@ -57,7 +57,7 @@ class _FakeIap extends Fake implements InAppPurchase {
         productDetails: [
           for (final id in ids)
             if (known.contains(id))
-              _product(id, id == PremiumProducts.annual ? 29.99 : 4.99),
+              _product(id, id == PremiumProducts.annual ? 19.99 : 3.99),
         ],
         notFoundIDs: [
           for (final id in ids)
@@ -123,18 +123,18 @@ void main() {
 
     test('plans use the store prices and derive badge and per-month', () {
       final plans = StorePurchaseService.buildPlans(
-        annual: _product(PremiumProducts.annual, 29.99),
-        monthly: _product(PremiumProducts.monthly, 4.99),
-        lifetime: _product(PremiumProducts.lifetime, 59.99),
+        annual: _product(PremiumProducts.annual, 19.99),
+        monthly: _product(PremiumProducts.monthly, 3.99),
+        lifetime: _product(PremiumProducts.lifetime, 39.99),
       );
       expect(plans.map((p) => p.tier), [
         PremiumTier.annual,
         PremiumTier.monthly,
         PremiumTier.lifetime,
       ]);
-      expect(plans.first.price, '€29.99');
-      expect(plans.first.perMonth, '€2.50');
-      expect(plans.first.savingBadge, '-50%');
+      expect(plans.first.price, '€19.99');
+      expect(plans.first.perMonth, '€1.67');
+      expect(plans.first.savingBadge, '-58%');
       // A plain ProductDetails carries no trial info: never invent one.
       expect(plans.first.trial, isNull);
     });
